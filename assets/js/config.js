@@ -23,7 +23,7 @@ window.CONFIG = {
     },
     /* Profile pictures (account owner uploads; public page displays). */
     profilePictures: {
-      enabled: false,
+      enabled: true,
       uploadUrl: "YOUR_SUPABASE_URL/functions/v1/upload-profile-picture",   /* Set to <SUPABASE_URL>/functions/v1/upload-profile-picture after deployment. */
       removeUrl: "YOUR_SUPABASE_URL/functions/v1/remove-profile-picture"    /* Set to <SUPABASE_URL>/functions/v1/remove-profile-picture after deployment. */
     },
@@ -49,7 +49,7 @@ window.CONFIG = {
     maxAttachments: 2,
     maxAttachmentBytesTotal: 1048576,          /* 1 MB combined */
     attachmentTypes: ["image/jpeg", "image/png", "image/webp"],
-    maxProfilePictureBytes: 2097152,
+    maxProfilePictureBytes: 500000,
     messageRetentionDays: 30
   }
 };

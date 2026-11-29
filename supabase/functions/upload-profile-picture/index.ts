@@ -24,7 +24,7 @@ Deno.serve(async (req) => {
   const file = form.get("file");
   if (!(file instanceof File)) return json({ error: "Choose a picture to upload." }, 400);
   let image;
-  try { image = await readSafeImage(file, 2_097_152); }
+  try { image = await readSafeImage(file, 500_000); }
   catch (e) { return json({ error: e instanceof Error ? e.message : "Unsupported picture." }, 415); }
 
   const admin = createClient(url, service);

@@ -68,6 +68,7 @@
 
     /* Profile picture upload for the signed-in owner. blob = cropped image. */
     uploadProfilePicture: async function (blob, onProgress) {
+      if (!blob || blob.size > 500000) return { ok: false, error: "Profile pictures must not exceed 500 KB." };
       if (!Backend.profilePicturesEnabled()) return { ok: false, code: "disabled", error: "Profile pictures aren’t switched on yet." };
       var s = await sb.auth.getSession(), t = s.data && s.data.session && s.data.session.access_token;
       if (!t) return { ok: false, error: "Please log in again." };
