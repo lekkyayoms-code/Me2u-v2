@@ -10,22 +10,22 @@
  * for previewing but never pretends that anything was uploaded or stored.
  */
 window.CONFIG = {
-  SUPABASE_URL: "YOUR_SUPABASE_URL",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY",
+  SUPABASE_URL: "https://rdgirqudnmwcroexyamp.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_IreBVvFUIdzfXiQ9XFgQ_7pztYFsZ",
 
   BACKEND: {
     /* Anonymous picture attachments on messages (public profile -> send). */
     messageAttachments: {
-      enabled: false,
+      enabled: true,
       /* URL that accepts multipart/form-data: slug, body, attachments[]  (max 2 files).
          Leave empty to reuse <SUPABASE_URL>/functions/v1/send-message once that function supports it. */
-      sendUrl: "YOUR_SUPABASE_URL/functions/v1/send-message"
+      sendUrl: "https://rdgirqudnmwcroexyamp.supabase.co/functions/v1/send-message"
     },
     /* Profile pictures (account owner uploads; public page displays). */
     profilePictures: {
       enabled: true,
-      uploadUrl: "YOUR_SUPABASE_URL/functions/v1/upload-profile-picture",   /* Set to <SUPABASE_URL>/functions/v1/upload-profile-picture after deployment. */
-      removeUrl: "YOUR_SUPABASE_URL/functions/v1/remove-profile-picture"    /* Set to <SUPABASE_URL>/functions/v1/remove-profile-picture after deployment. */
+      uploadUrl: "https://rdgirqudnmwcroexyamp.supabase.co/functions/v1/upload-profile-picture",   /* Set to <SUPABASE_URL>/functions/v1/upload-profile-picture after deployment. */
+      removeUrl: "https://rdgirqudnmwcroexyamp.supabase.co/functions/v1/remove-profile-picture"    /* Set to <SUPABASE_URL>/functions/v1/remove-profile-picture after deployment. */
     },
     /* Column / JSON field names the frontend reads. Change here if the backend names differ. */
     fields: {
@@ -37,8 +37,8 @@ window.CONFIG = {
        The private VAPID key must NEVER appear in this file. */
     notifications: {
       enabled: false,
-      subscribeUrl: "YOUR_SUPABASE_URL/functions/v1/push-subscription",
-      vapidPublicKey: "YOUR_VAPID_PUBLIC_KEY"            /* output of: node scripts/generate-vapid.mjs  (public half only) */
+      subscribeUrl: "https://rdgirqudnmwcroexyamp.supabase.co/functions/v1/push-subscription",
+      vapidPublicKey: "BKq59-xXrRGZQ-eHRtzEcwDfM7VmqVxO1C5RLfx-aWBDY3nk3EDp9xrjOGJ1hCVxOEME-7WYlqhbSXpiAQZ7eeg"            /* output of: node scripts/generate-vapid.mjs  (public half only) */
     },
     /* Referral programme, badges, rewards, leaderboard. Needs sql/6_push_referrals.sql. */
     referrals: { enabled: false }
