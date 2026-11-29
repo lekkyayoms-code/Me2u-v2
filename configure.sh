@@ -14,3 +14,6 @@ grep -q "YOUR_VAPID_PUBLIC_KEY" assets/js/config.js && { echo "ERROR: VAPID_PUBL
 # privacy.html / terms.html: only replaces the CONTACT_EMAIL placeholder if it is still present.
 sed -i "s|CONTACT_EMAIL|$MAIL|g" privacy.html terms.html
 echo "Done. Check: cat assets/js/config.js"
+
+# Enable Web Push notifications in production builds.
+sed -i '/notifications: {/,/}/ s/enabled: false/enabled: true/' assets/js/config.js
