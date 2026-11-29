@@ -6,7 +6,7 @@
  * Static code files are network-first (so a new deploy is never mixed with old files); icons are cache-first.
  * PUSH: shows a notification for every push (never message text), opens the right dashboard view on click.
  * Bump VERSION on every release: old caches are deleted on activate. */
-var VERSION = "me2u-v3.1.1";
+var VERSION = "me2u-v3.1.2";
 var STATIC_CACHE = VERSION + "-static";
 var PRECACHE = [
   "/offline.html", "/favicon.svg", "/manifest.webmanifest",
@@ -16,7 +16,7 @@ var PRECACHE = [
 ];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(STATIC_CACHE).then(function (c) { return c.addAll(PRECACHE); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(STATIC_CACHE).then(function (c) { return c.addAll(PRECACHE); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

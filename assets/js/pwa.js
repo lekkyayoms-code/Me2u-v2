@@ -5,6 +5,7 @@
  * - The status sheet only reports real browser state (connection, display mode, service worker, install prompt).
  */
 (function () {
+  var APP_VERSION = "3.1.2";
   var deferred = null, listeners = [], reg = null, sw = "checking";
   var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   function emit() { listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
@@ -21,8 +22,27 @@
     var h = document.getElementById("sys");
     if (!h) { h = UI.el("div", { id: "sys" }); document.body.appendChild(h); }
     h.textContent = "";
-    var go = UI.el("button", { class: "btn sm", type: "button", text: "Reload" });
-    go.onclick = function () { try { reg && reg.waiting && reg.waiting.postMessage("skipWaiting"); } catch (e) {} setTimeout(function () { location.reload(); }, 300); };
+    var go = UI.el("button", { class: "btn sm", type: "button", text: "Update now" });
+    go.onclick = function () {
+      if (!reg || !reg.waiting) return;
+      go.disabled = true;
+      go.textContent = "Updating…";
+      var reloaded = false;
+      function reloadApp() {
+        if (reloaded) return;
+        reloaded = true;
+        location.reload();
+      }
+      navigator.serviceWorker.addEventListener("controllerchange", reloadApp, { once: true });
+      reg.waiting.postMessage("skipWaiting");
+      setTimeout(function () {
+        if (!reloaded && reg && reg.waiting) {
+          go.disabled = false;
+          go.textContent = "Try update again";
+          UI.toast("Update is taking longer than expected.", "error");
+        }
+      }, 15000);
+    };
     var x = UI.el("button", { class: "iconbtn", type: "button", "aria-label": "Dismiss" }, [UI.icon("close")]); x.onclick = hideUpdate;
     h.appendChild(UI.el("div", { class: "upd glass", role: "status" }, [
       UI.el("span", { class: "av" }, [UI.icon("refresh")]),
@@ -44,7 +64,25 @@
             if (w.state === "installed" && navigator.serviceWorker.controller) showUpdate();
           });
         });
-        navigator.serviceWorker.ready.then(function () { sw = "active"; emit(); });
+        navigator.serviceWorker.ready.then(function () {
+          sw = "active";
+          emit();
+          if (reg && reg.waiting) showUpdate();
+          reg && reg.update().catch(function () {});
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible" && reg) {
+            reg.update().then(function () {
+              if (reg.waiting) showUpdate();
+            }).catch(function () {});
+          }
+        });
+        window.addEventListener("online", function () {
+          if (reg) reg.update().catch(function () {});
+        });
+        setInterval(function () {
+          if (reg && navigator.onLine !== false) reg.update().catch(function () {});
+        }, 6 * 60 * 60 * 1000);
         emit();
       }).catch(function (e) { sw = "missing"; console.warn("[ME2U] service worker not registered", e); emit(); });
     });
@@ -109,6 +147,7 @@
   }
   function info() {
     var body = UI.el("div", {}), card = UI.el("div", { class: "card flat", style: "padding:4px 14px" }), t = swText();
+    card.appendChild(capRow("refresh", "App version", "ME2U V2 version " + APP_VERSION, "Installed", "ok"));
     card.appendChild(capRow(online() ? "check" : "wifioff", "Connection", online() ? "You are online." : "You are offline. Messages can't load or send until you reconnect.", online() ? "Online" : "Offline", online() ? "ok" : "warn"));
     card.appendChild(capRow("phone", "Display mode", standalone ? "Opened as an installed app." : "Opened in a browser tab.", standalone ? "App" : "Browser", ""));
     card.appendChild(capRow("download", "Install prompt", deferred ? "Your browser can install ME2U with one tap." : "Not offered by this browser right now.", deferred ? "Ready" : "Manual", deferred ? "ok" : ""));
@@ -119,7 +158,11 @@
     chk.onclick = function () {
       if (!reg) return UI.toast("No service worker is registered here, so there is nothing to check.", "error");
       UI.toast("Checking for updates");
-      reg.update().then(function () { if (reg.waiting || reg.installing) showUpdate(); else UI.toast("You are on the latest version"); }, function () { UI.toast("Could not check for updates. Are you offline?", "error"); });
+      reg.update().then(function () {
+        if (reg.waiting) showUpdate();
+        else if (reg.installing) UI.toast("Update found. Downloading it now.");
+        else UI.toast("You are on the latest version");
+      }, function () { UI.toast("Could not check for updates. Are you offline?", "error"); });
     };
     body.appendChild(chk);
     UI.sheet({ title: "Offline and updates", desc: "What ME2U can do without a connection, and how updates arrive.", body: body, buttons: [{ label: "Close", cls: "alt" }] });
