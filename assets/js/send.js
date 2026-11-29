@@ -23,31 +23,59 @@
   // returns {kind: "ok"|"notfound"|"network"|"config"|"rpc"|"format", profile?, detail?}
   async function lookup() {
     var CFG = window.CONFIG || {};
-    if (!window.supabase) return { kind: "config", detail: "Supabase library did not load (blocked network, CSP, or CDN down)." };
-    if (!CFG.SUPABASE_URL || /^YOUR_/.test(CFG.SUPABASE_URL) || !CFG.SUPABASE_ANON_KEY || /^YOUR_/.test(CFG.SUPABASE_ANON_KEY))
-      return { kind: "config", detail: "config.js still has placeholder values." };
-    var r;
+    if (!CFG.SUPABASE_URL || /^YOUR_/.test(CFG.SUPABASE_URL) ||
+        !CFG.SUPABASE_ANON_KEY || /^YOUR_/.test(CFG.SUPABASE_ANON_KEY))
+      return { kind: "config", detail: "Supabase configuration is missing." };
+
+    var response, data;
+    var key = CFG.SUPABASE_ANON_KEY;
     try {
-      // Anonymous, session-less client: a public page must never depend on (or be broken by)
-      // a stale or expired login token stored in this browser.
-      pub = pub || supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
-      r = await pub.rpc("get_public_profile", { p_slug: slug });
+      response = await fetch(
+        CFG.SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/get_public_profile",
+        {
+          method: "POST",
+          headers: {
+            "apikey": key,
+            "Authorization": "Bearer " + key,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ p_slug: slug })
+        }
+      );
+      data = await response.json();
+    } catch (e) {
+      return { kind: "network", detail: String(e && e.message || e) };
     }
-    catch (e) { return { kind: "network", detail: String(e && e.message || e) }; }
-    if (r.error) {
-      var m = String(r.error.message || ""), st = r.status || 0, code = String(r.error.code || "");
-      if (!st || /failed to fetch|networkerror|load failed|network request/i.test(m)) return { kind: "network", detail: m };
-      if (st === 401 || st === 403 || /invalid api key|jwt|apikey/i.test(m)) return { kind: "config", detail: "HTTP " + st + ": " + m };
-      if (st >= 500 || st === 429 || st === 408) return { kind: "network", detail: "HTTP " + st + ": " + m };
-      return { kind: "rpc", detail: "HTTP " + st + " " + code + ": " + m };
+
+    if (!response.ok) {
+      var m = String(data && (data.message || data.error_description || data.error) || "");
+      var st = response.status;
+      if (st === 401 || st === 403 || /invalid api key|jwt|apikey/i.test(m))
+        return { kind: "config", detail: "HTTP " + st + ": " + m };
+      if (st >= 500 || st === 429 || st === 408)
+        return { kind: "network", detail: "HTTP " + st + ": " + m };
+      return { kind: "rpc", detail: "HTTP " + st + ": " + m };
     }
-    var d = r.data;
+
+    var d = data;
     if (Array.isArray(d)) {
       if (!d.length) return { kind: "notfound" };
       d = d[0];
     }
-    if (d && typeof d === "object" && typeof d.display_name === "string" && typeof d.prompt === "string")
-      return { kind: "ok", profile: { display_name: d.display_name, prompt: d.prompt, accepting: d.accepting !== false, avatar: Backend.avatarUrlOf(d), badge: typeof d.badge_name === "string" ? d.badge_name : "", look: { theme: d.theme, border: d.border, decoration: d.decoration, effect: d.effect } } };
+    if (d && typeof d === "object" &&
+        typeof d.display_name === "string" &&
+        typeof d.prompt === "string")
+      return {
+        kind: "ok",
+        profile: {
+          display_name: d.display_name,
+          prompt: d.prompt,
+          accepting: d.accepting !== false,
+          avatar: Backend.avatarUrlOf(d),
+          badge: typeof d.badge_name === "string" ? d.badge_name : "",
+          look: { theme: d.theme, border: d.border, decoration: d.decoration, effect: d.effect }
+        }
+      };
     return { kind: "format", detail: "Unexpected response: " + JSON.stringify(d).slice(0, 120) };
   }
 
