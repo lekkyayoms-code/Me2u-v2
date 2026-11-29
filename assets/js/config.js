@@ -11,7 +11,7 @@
  */
 window.CONFIG = {
   SUPABASE_URL: "https://rdgirqudnmwcroexyamp.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_IreBVvFUIdzfXiQ9XFgQ_7pztYFsZ",
+  SUPABASE_ANON_KEY: "sb_publishable_IreBVvFUIdzfXiQ9XFg4GQ_7pztYFsZ",
 
   BACKEND: {
     /* Anonymous picture attachments on messages (public profile -> send). */
