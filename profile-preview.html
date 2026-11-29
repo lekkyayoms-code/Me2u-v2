@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f3ff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Playfair+Display:ital,wght@0,500;0,800;1,500;1,800&family=Lora:ital,wght@0,500;0,700;1,500;1,700&family=Caveat:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Pacifico&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="/assets/js/theme.js"></script>
+<link rel="stylesheet" href="/assets/css/style.css">
+<title>Profile Preview | ME2U</title>
+<meta name="robots" content="noindex">
+<style>
+.preview-top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.preview-label{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:30px;background:var(--soft,rgba(120,100,220,.12));font-size:11px;font-weight:800;letter-spacing:1px}
+.preview-label i{width:7px;height:7px;border-radius:50%;background:var(--brand,#7864dc)}
+.preview-back{margin-left:auto}
+.preview-status{text-align:center;margin:18px 0}
+.preview-status .pill{display:inline-flex}
+.preview-explain{text-align:center;margin:18px auto;max-width:420px}
+.preview-loading{margin-top:35px}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="in glass">
+<a class="logo" href="/dashboard.html"><i></i>ME2U</a>
+<span class="sp"></span>
+<a class="btn alt sm" href="/dashboard.html">Back to dashboard</a>
+</div>
+</header>
+<main class="wrap">
+<div class="preview-top">
+<span class="preview-label"><i></i> PREVIEW MODE</span>
+<a class="btn alt sm preview-back" href="/dashboard.html">Done</a>
+</div>
+
+<section id="loading" class="preview-loading" aria-live="polite">
+<div class="sk b" style="height:210px"></div>
+<p class="muted" style="text-align:center">Loading your profile preview...</p>
+</section>
+
+<section id="problem" class="problem" role="alert" hidden>
+<h2 id="pTitle">Couldn't load your preview</h2>
+<p class="muted" id="pText"></p>
+<div class="btns">
+<button class="btn" id="retry" type="button">Try again</button>
+<a class="btn alt" href="/dashboard.html">Dashboard</a>
+</div>
+</section>
+
+<section id="preview" hidden>
+<div class="card pub-card" id="profileCard">
+<div class="av xl" id="av" aria-hidden="true"></div>
+<h2 id="who"></h2>
+<span class="prompt-bubble" id="prompt"></span>
+</div>
+<div class="preview-status">
+<span class="pill" id="status"></span>
+</div>
+<p class="muted preview-explain">This is how your profile appears to visitors on ME2U. This preview does not allow messages to be sent.</p>
+<div style="text-align:center;margin:22px 0">
+<a class="btn" href="/dashboard.html#profile">Edit my profile</a>
+</div>
+</section>
+<p class="foot"><a href="/privacy.html">How privacy works</a> &middot; <a href="/terms.html">Terms</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/profile-preview.js"></script>
+</body>
+</html>

@@ -119,7 +119,7 @@
   // ---- share / link -------------------------------------------------------------
   function shareText() { return "Send me an anonymous message on ME2U"; }
   $("#linkTxt").textContent = link;
-  $("#qaPublic").href = link; $("#pfPublic").href = link;
+  $("#qaPublic").href = "/profile-preview.html"; $("#pfPublic").href = "/profile-preview.html";
   function showQr() { Share.qrSheet({ url: link, name: p.display_name }); }
   $("#qrBtn").onclick = $("#pfQr").onclick = $("#menuQr").onclick = function () { closeMenu(); showQr(); };
   $("#pfCopy").onclick = function () { $("#copy").onclick(); };
@@ -131,7 +131,7 @@
     var st = $("#shStatus"); st.className = "pill " + (p.accepting ? "on" : "off"); st.textContent = p.accepting ? "Accepting messages" : "Paused";
     var host = $("#sharePanel"); host.textContent = "";
     host.appendChild(Share.panel({ url: link, name: p.display_name, text: shareText() }));
-    $("#preview").href = link;
+    $("#preview").href = "/profile-preview.html";
     $("#hello").textContent = p.display_name;
   }
 

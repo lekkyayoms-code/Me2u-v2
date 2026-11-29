@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir dist
-cp index.html dashboard.html u.html privacy.html terms.html offline.html 404.html sw.js manifest.webmanifest robots.txt favicon.svg _headers _redirects dist/
+cp index.html dashboard.html u.html profile-preview.html privacy.html terms.html offline.html 404.html sw.js manifest.webmanifest robots.txt favicon.svg _headers _redirects dist/
 cp -R assets dist/assets
 # Sanity: every local file referenced by the pages must exist in dist.
 node -e '
