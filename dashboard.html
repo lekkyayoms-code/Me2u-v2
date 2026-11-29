@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f3ff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ME2U"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Playfair+Display:ital,wght@0,500;0,800;1,500;1,800&family=Lora:ital,wght@0,500;0,700;1,500;1,700&family=Caveat:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Pacifico&family=Bebas+Neue&display=swap" rel="stylesheet"><script src="/assets/js/theme.js"></script><link rel="stylesheet" href="/assets/css/style.css"><title>ME2U</title><meta name="robots" content="noindex"></head>
+<body class="has-nav">
+<header class="top"><div class="in glass">
+<a class="logo" href="#home"><i></i>ME2U</a><span class="sp"></span>
+<button class="iconbtn" id="refresh" type="button" aria-label="Refresh"></button>
+<a class="iconbtn bellbtn" id="bell" href="#notifications" aria-label="Notifications"><span id="bellIc"></span><span class="badge" id="bellBadge" hidden></span></a>
+<button class="iconbtn" id="themeToggle" type="button" aria-label="Switch theme"></button>
+<button class="av sm" id="topAv" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pmenu" aria-label="Profile menu"></button>
+</div></header>
+<div class="menu glass" id="pmenu" role="menu" hidden>
+<a href="#profile" role="menuitem" data-ic-l="user">View profile</a>
+<button type="button" id="menuQr" role="menuitem" data-ic-l="qr">My QR code</button>
+<a href="#settings" role="menuitem" data-ic-l="settings">Settings</a>
+<button type="button" id="menuOut" role="menuitem" data-ic-l="logout">Log out</button>
+</div>
+<nav class="side" aria-label="Main">
+<a href="#home" data-v="home"><span data-ic="home"></span>Home</a>
+<a href="#inbox" data-v="inbox"><span data-ic="inbox"></span>Inbox<span class="badge" id="badgeSide" hidden></span></a>
+<a href="#share" data-v="share"><span data-ic="image"></span>Share</a>
+<a href="#rewards" data-v="rewards"><span data-ic="gift"></span>Rewards</a>
+<a href="#settings" data-v="settings"><span data-ic="settings"></span>Settings</a>
+<button type="button" id="sideQuick"><span data-ic="plus"></span>Quick actions</button>
+</nav>
+<main class="wrap dash">
+
+<section id="boot" aria-busy="true" aria-label="Loading your account">
+<div class="sk b u-sk-hero"></div>
+<div class="stats4 u-mt12"><div class="sk b"></div><div class="sk b"></div><div class="sk b"></div><div class="sk b"></div></div>
+<div class="sk b"></div><div class="sk b"></div>
+</section>
+
+<section id="fatal" class="problem" role="alert" hidden>
+<div class="ico-bubble" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.5"/></svg></div>
+<h2>Couldn&rsquo;t load your account</h2><p class="muted" id="fatalTxt"></p>
+<div class="btns"><button class="btn" id="fatalRetry" type="button">Try again</button><button class="btn alt" id="fatalOut" type="button">Log out</button></div>
+</section>
+
+<!-- HOME -->
+<section id="v-home" hidden>
+<div class="home-hero">
+<div class="who"><div class="av lg" id="hmAv" aria-hidden="true"></div><div><p class="muted" id="hmSub">Welcome back</p><h2 id="hello">Hi</h2><span class="pill" id="hmBadge" hidden></span></div></div>
+<div class="lk glass"><span class="grow" id="linkTxt"></span>
+<button class="iconbtn" id="copy" type="button" aria-label="Copy link"></button>
+<button class="iconbtn" id="share" type="button" aria-label="Share link"></button>
+<button class="iconbtn" id="qrBtn" type="button" aria-label="QR code"></button>
+<a class="iconbtn" id="preview" href="#" target="_blank" rel="noopener" aria-label="View your public page"></a></div>
+</div>
+<div class="stats4" aria-label="Summary">
+<a class="stat hot" href="#inbox"><span>Unread</span><b id="hmUnread">-</b></a>
+<a class="stat" href="#inbox"><span>Total messages</span><b id="hmTotal">-</b></a>
+<a class="stat" href="#inbox"><span>Last 7 days</span><b id="hmWeek">-</b></a>
+<a class="stat" href="#rewards"><span>Referrals</span><b id="hmRefs">-</b></a>
+</div>
+<div class="card install-card" id="pushCard" hidden>
+<div class="ic"><span id="pushCardIc"></span></div>
+<div class="tx"><b>Get notified of new messages</b><span>A quiet alert when someone writes to you. It never shows the message.</span></div>
+<a class="btn sm" href="#settings" id="pushCardGo">Set up</a>
+</div>
+<div class="card install-card" id="installCard" hidden>
+<div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+<div class="tx"><b>Install ME2U</b><span>Open it like an app from your home screen.</span></div>
+<button class="btn sm" id="installBtn" type="button">Install</button>
+<button class="iconbtn" id="installHide" type="button" aria-label="Hide install suggestion"></button>
+</div>
+<div class="sec-hd"><h3>Quick actions</h3></div>
+<div class="qgrid" aria-label="Quick actions">
+<a class="qbtn" href="#inbox"><span data-ic="inbox"></span>Open inbox</a>
+<a class="qbtn" href="#share"><span data-ic="image"></span>Share card</a>
+<a class="qbtn" href="#profile"><span data-ic="user"></span>Edit profile</a>
+<button class="qbtn" id="qaStudio" type="button"><span data-ic="palette"></span>Card Studio</button>
+<a class="qbtn" id="qaPublic" href="#" target="_blank" rel="noopener"><span data-ic="eye"></span>Public profile</a>
+<a class="qbtn" href="#notifications"><span data-ic="bell"></span>Notifications</a>
+</div>
+<div class="sec-hd"><h3>Recent messages</h3><a class="btn alt sm" href="#inbox">View all</a></div>
+<div class="inbox" id="homeLatest" aria-live="polite"></div>
+<div class="card refcard u-mt12" id="hmRefCard">
+<div class="row"><span class="av u-r14" data-ic="gift"></span><div class="grow"><h3 class="u-m0">Referral summary</h3><div class="tiny muted" id="hmRewardsSub">Invite friends</div></div><a class="btn alt sm u-flex-none" href="#rewards">Open</a></div>
+<div class="bar" id="hmRefBar" hidden><i id="hmRefFill" class="u-w0"></i></div>
+</div>
+</section>
+
+<!-- INBOX -->
+<section id="v-inbox" hidden>
+<div class="sec-hd u-mt4"><h2>Inbox <span class="muted tiny" id="cnt"></span></h2><button class="btn alt sm" id="selectToggle" type="button">Select</button></div>
+<div class="stats" aria-label="Message statistics">
+<div class="stat"><b id="stTotal">-</b><span>Total</span></div>
+<div class="stat hot"><b id="stNew">-</b><span>Unread</span></div>
+<div class="stat"><b id="stWeek">-</b><span>Last 7 days</span></div>
+</div>
+<div class="searchbox" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search messages" aria-label="Search your messages" autocomplete="off" enterkeyhint="search"><button class="iconbtn" id="qClear" type="button" aria-label="Clear search" hidden></button></div>
+<div class="tabs soft" role="tablist" id="filters" aria-label="Filter messages">
+<button class="tab on" role="tab" aria-selected="true" data-f="all" type="button">All</button>
+<button class="tab" role="tab" aria-selected="false" data-f="unread" type="button">Unread</button>
+<button class="tab" role="tab" aria-selected="false" data-f="read" type="button">Read</button>
+</div>
+<div class="toolbar tight"><button class="linkbtn" id="sort" type="button">Newest first</button><button class="linkbtn" id="markAll" type="button">Mark all read</button></div>
+<div class="inbox" id="list" aria-live="polite"></div>
+<div class="center-row"><button class="btn alt sm" id="more" type="button" hidden>Load more</button></div>
+<p class="note" id="retention" hidden></p>
+</section>
+
+<!-- MESSAGE DETAIL -->
+<section id="v-msg" hidden>
+<a class="linkbtn backlink" href="#inbox" id="msgBack"></a>
+<div id="msgDetail"></div>
+</section>
+
+<!-- SHARE -->
+<section id="v-share" hidden>
+<h2>Share your profile</h2>
+<p class="muted">Anyone with your link can send you an anonymous message.</p>
+<div class="card">
+<div class="who"><div class="av lg" id="shAv" aria-hidden="true"></div><div><h3 id="shName"></h3><span class="pill" id="shStatus"></span></div></div>
+<div id="sharePanel"></div>
+</div>
+<div class="card">
+<h3>Profile Card Studio</h3>
+<p class="muted">A picture with your name, photo, prompt and a QR code that opens your page. Download it or send it straight to a chat.</p>
+<button class="btn" id="openProfileCard" type="button"></button>
+</div>
+<div class="card">
+<h3>Message Card Studio</h3>
+<p class="muted">Turn any text into a designed picture. For a message you received, open it from your inbox and tap Card.</p>
+<label class="field"><span class="sr">Text for the card</span><textarea id="studioText" maxlength="280" rows="3" placeholder="Type something to turn into a card"></textarea></label>
+<button class="btn alt" id="openStudio" type="button"></button>
+</div>
+</section>
+
+<!-- REWARDS -->
+<section id="v-rewards" hidden><div id="rewardsRoot"></div></section>
+
+<!-- NOTIFICATIONS -->
+<section id="v-notifications" hidden><div id="notifRoot"></div></section>
+
+<!-- PROFILE -->
+<section id="v-profile" hidden>
+<h2>Profile</h2>
+<div class="note">Editing your profile changes your public page. The shareable image lives in <a href="#share">Profile Card Studio</a>.</div>
+<div class="card profile-hero">
+<div class="avwrap"><div class="av xl" id="setAv" aria-hidden="true"></div><button class="editbadge" id="avEdit" type="button" aria-label="Change profile picture"></button></div>
+<h3 id="setName"></h3>
+<div class="row wrapx jc-center"><button class="btn alt sm" id="avChange" type="button">Change picture</button><button class="btn alt sm" id="avRemove" type="button" hidden>Remove</button></div>
+<p class="muted tiny" id="avNote"></p>
+</div>
+<form class="card" id="setForm" novalidate>
+<h3>Public profile</h3>
+<label class="field"><span>Display name <span class="hint" id="dnN"></span></span><input id="dn" type="text" maxlength="40" autocomplete="nickname"></label>
+<label class="field"><span>Prompt shown to senders <span class="hint" id="prN"></span></span><input id="pr" type="text" maxlength="120"></label>
+<div class="chips wrapx" id="chips" aria-label="Prompt ideas"></div>
+<label class="switch"><span><strong>Accept new messages</strong><br><span class="muted" id="acHint"></span></span><input type="checkbox" id="ac"><span class="track" aria-hidden="true"></span></label>
+<button class="btn" id="save" type="submit" disabled>Save changes</button>
+<p class="msg-line" id="setMsg" role="alert" aria-live="assertive"></p>
+<a class="linkbtn" href="#rewards/looks" id="looksLink">Change theme, border and effects</a>
+</form>
+<div class="card flat"><div class="tiny muted u-mb8">PUBLIC PROFILE PREVIEW</div>
+<div class="u-center"><div class="av lg u-mx-b8" id="pvAv" aria-hidden="true"></div><b id="pvName"></b><p class="muted u-m4-0-0" id="pvPrompt"></p></div></div>
+<div class="grid2"><button class="btn alt" id="pfCopy" type="button"></button><button class="btn alt" id="pfQr" type="button"></button></div>
+<a class="btn alt mt12" id="pfPublic" href="#" target="_blank" rel="noopener"></a>
+<a class="btn mt12" href="#share" id="pfCards"></a>
+</section>
+
+<!-- SETTINGS -->
+<section id="v-settings" hidden>
+<h2>Settings</h2>
+<div class="card"><h3>Appearance</h3><div id="themeHost"></div></div>
+<div class="card u-pad-4-16"><div class="setlist">
+<a class="setrow" href="#account"><span class="ic" data-ic="user"></span><span class="tx"><b>Account and security</b></span><span class="chv" data-ic="chevron"></span></a>
+<a class="setrow" href="#profile"><span class="ic" data-ic="palette"></span><span class="tx"><b>Profile and public page</b></span><span class="chv" data-ic="chevron"></span></a>
+<a class="setrow" href="#rewards/looks"><span class="ic" data-ic="sparkle"></span><span class="tx"><b>Profile looks</b><span>Theme, border and effects you have unlocked</span></span><span class="chv" data-ic="chevron"></span></a>
+<a class="setrow" href="#notifications"><span class="ic" data-ic="bell"></span><span class="tx"><b>Notification centre</b></span><span class="chv" data-ic="chevron"></span></a>
+<a class="setrow" href="/privacy.html"><span class="ic" data-ic="shield"></span><span class="tx"><b>Privacy Policy</b></span><span class="chv" data-ic="chevron"></span></a>
+<a class="setrow" href="/terms.html"><span class="ic" data-ic="file"></span><span class="tx"><b>Terms of Service</b></span><span class="chv" data-ic="chevron"></span></a>
+</div></div>
+<div class="card" id="notifSettings"></div>
+<div class="card u-pad-4-16"><div class="setlist">
+<button class="setrow" id="rowInstall" type="button"><span class="ic" data-ic="install"></span><span class="tx"><b>Install ME2U</b><span id="installSub">Add it to your home screen</span></span><span class="chv" data-ic="chevron"></span></button>
+<button class="setrow" id="rowPwa" type="button"><span class="ic" data-ic="wifioff"></span><span class="tx"><b>Offline and updates</b><span id="pwaSub">See what works offline</span></span><span class="chv" data-ic="chevron"></span></button>
+</div></div>
+<div class="card flat tiny muted" id="signedAs"></div>
+<button class="btn danger" id="out" type="button"></button>
+</section>
+
+<!-- ACCOUNT -->
+<section id="v-account" hidden>
+<div class="row u-mb12"><a class="iconbtn" href="#settings" id="accBack" aria-label="Back to settings"></a><h2 class="u-m0-flex1">Account and security</h2></div>
+<div class="card">
+<div class="kv"><span>Email</span><span id="acEmail"></span></div>
+<div class="kv"><span>Link ID</span><span id="acSlug"></span></div>
+<div class="kv"><span>Member since</span><span id="acSince"></span></div>
+</div>
+<div class="card u-pad-4-16"><div class="setlist">
+<button class="setrow" id="rowRecover" type="button"><span class="ic" data-ic="key"></span><span class="tx"><b>Password recovery</b><span>We email a reset link to your account address</span></span><span class="chv" data-ic="chevron"></span></button>
+<a class="setrow" href="#settings"><span class="ic" data-ic="bell"></span><span class="tx"><b>Notification settings</b></span><span class="chv" data-ic="chevron"></span></a>
+<a class="setrow" href="#profile"><span class="ic" data-ic="palette"></span><span class="tx"><b>Profile customisation</b></span><span class="chv" data-ic="chevron"></span></a>
+</div></div>
+<div class="card u-danger-ring"><h3>Delete account</h3><p class="muted tiny u-m0">To delete your account and data, email us. The <a href="/privacy.html">Privacy Policy</a> explains what happens next.</p></div>
+<button class="btn alt" id="out2" type="button"></button>
+</section>
+</main>
+<div class="bulkbar" id="bulkbar" hidden><div><b id="bulkN">0 selected</b><button class="iconbtn" id="bulkAll" type="button" aria-label="Select all loaded messages"></button><button class="iconbtn" id="bulkRead" type="button" aria-label="Mark selected as read"></button><button class="iconbtn bad" id="bulkDel" type="button" aria-label="Delete selected"></button><button class="iconbtn" id="bulkX" type="button" aria-label="Cancel selection"></button></div></div>
+<nav class="bnav glass" aria-label="Main">
+<a href="#home" data-v="home"><span class="ni" data-ic="home"></span>Home</a>
+<a href="#inbox" data-v="inbox"><span class="ni" data-ic="inbox"></span>Inbox<span class="badge" id="badge" hidden></span></a>
+<button class="fab nb" id="fab" type="button" aria-label="Quick actions" aria-haspopup="dialog"></button>
+<a href="#rewards" data-v="rewards"><span class="ni" data-ic="gift"></span>Rewards</a>
+<a href="#settings" data-v="settings"><span class="ni" data-ic="settings"></span>Settings</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabaseClient.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/pwa.js"></script>
+<script src="/assets/js/qr.js"></script>
+<script src="/assets/js/share.js"></script>
+<script src="/assets/js/avatar.js"></script>
+<script src="/assets/js/imagecard.js"></script>
+<script src="/assets/js/profilecard.js"></script>
+<script src="/assets/js/notify.js"></script>
+<script src="/assets/js/referrals.js"></script>
+<script src="/assets/js/dashboard.js"></script></body></html>

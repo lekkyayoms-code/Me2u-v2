@@ -1,0 +1,178 @@
+NOTE (v2 frontend): the website no longer loads or
+needs Cloudflare Turnstile. Ignore the Turnstile
+steps below for the frontend; configure.sh now takes
+3 values: URL ANONKEY CONTACT_EMAIL. The send-message
+Edge Function in supabase/functions is the OLD
+version (it still demands a token). Production runs
+a version with verification disabled; see
+BACKEND-INTEGRATION-REQUIREMENTS.md.
+
+ME2U LAUNCH INSTRUCTIONS
+(phone friendly, do in order)
+
+NOTE: email confirmation is OFF at
+first. Turn it on later if spam
+signups appear.
+
+== 0. TERMUX: UNPACK ==
+[ ] termux-setup-storage
+[ ] cd ~ && unzip -o ~/storage/downloads/me2u.zip
+[ ] cd ~/me2u
+
+== A. SUPABASE ==
+A1 [ ] New project. Save the DB
+       password somewhere safe.
+A2 [ ] SQL Editor: paste and run, in
+       order, the files:
+       sql/1_tables.sql
+       sql/2_rls.sql
+       sql/3_trigger_rpc.sql
+       (view with: cat sql/1_tables.sql
+       long-press to select and copy)
+A3 [ ] Authentication > URL
+       Configuration:
+       Site URL = your live URL
+       Redirect URLs = same URL + /*
+       (needed for password reset)
+A4 [ ] Authentication > Providers >
+       Email: turn OFF "Confirm email"
+       for now.
+A5 [ ] Authentication > SMTP: add a
+       custom SMTP (Resend or Brevo,
+       free tiers). Needed for reset
+       emails. Built-in email is very
+       limited.
+A6 [ ] Edge Functions > Create via
+       Editor. Name: send-message.
+       Paste supabase/functions/
+       send-message/index.ts
+       (cat it, copy, paste). Deploy.
+A7 [ ] Edge Functions > Secrets add:
+       TURNSTILE_SECRET = (from B1)
+       IP_SALT = any long random text
+       (SUPABASE_URL and service key
+       are added automatically.)
+A8 [ ] Run sql/4_tests.sql one line
+       at a time. Anon must get
+       "permission denied". RLS must
+       show true on all 4 tables.
+
+== B. CLOUDFLARE ==
+B1 [ ] Turnstile > Add widget.
+       Copy SITE key (goes in app)
+       and SECRET key (goes only in
+       Supabase secret, step A7).
+       Add your .pages.dev domain to
+       the widget hostnames.
+B2 [ ] Put your values into the app:
+       sh configure.sh URL ANONKEY
+       SITEKEY you@email.com
+       (URL and anon key: Supabase >
+       Project Settings > API. Use
+       the anon/public key ONLY.
+       Never the service_role key.)
+B3 [ ] Push to PRIVATE GitHub repo:
+       git init -b main
+       git add .
+       git commit -m "Me2U v1"
+       git remote add origin
+       https://github.com/USER/REPO.git
+       git push -u origin main
+       (password = GitHub token)
+B4 [ ] Workers & Pages > Create >
+       Pages > Connect to Git >
+       pick your private repo.
+B5 [ ] Build command: none.
+       Output directory: / (root).
+       Deploy.
+B6 [ ] Copy your .pages.dev URL
+       back into Supabase A3 if it
+       was a placeholder.
+B7 [ ] Later with custom domain:
+       add domain, check HTTPS,
+       turn on Always Use HTTPS,
+       update Supabase URL config
+       and the Turnstile hostnames.
+B8 [ ] Open /u/test: should show
+       the 404 page (not a blank
+       page). Check headers in
+       browser dev tools if able.
+B9 [ ] If CSP blocks your own
+       Supabase URL: edit _headers
+       connect-src to your exact
+       https://xxxx.supabase.co
+
+== C. PRE-LAUNCH TESTS ==
+[ ] Sign up, log in, log out
+[ ] Open your link in a private tab
+    and send a message (no login)
+[ ] Message shows in inbox
+[ ] Mark read works
+[ ] Delete works
+[ ] Report works
+[ ] Anon cannot read messages
+    (step A8 tests)
+[ ] Second account cannot see the
+    first account's messages
+[ ] Send 6 quick messages: rate
+    limit blocks the extras
+[ ] Turnstile: send blocked with no
+    check done
+[ ] Try Chrome, Safari, Samsung
+    Internet, and slow data
+[ ] Search repo for keys:
+    grep -ri service_role .
+    grep -ri secret .
+    Nothing secret should appear.
+[ ] Pause toggle: turn off
+    "Accepting", send page shows
+    the off message
+
+== D. LEGAL AND SAFETY ==
+[ ] privacy.html and terms.html
+    show your contact email
+[ ] Age notice: 13+ (checkbox at
+    signup, and in the Terms)
+[ ] Abuse plan:
+    - Reports: Supabase > Table
+      Editor > reports. Check daily.
+    - Takedown: email requests go
+      to your contact email. Reply
+      within 48 hours.
+    - Remove content in the table
+      editor. Close abusers'
+      accounts in Authentication >
+      Users.
+    - Threats of harm or child
+      safety content: report to
+      local police or a hotline.
+
+== E. LAUNCH DAY AND AFTER ==
+[ ] Supabase and Cloudflare:
+    turn on usage alerts by email
+[ ] Check reports and Edge Function
+    logs for the first 48 hours
+[ ] Backup: Supabase > Table Editor
+    > each table > Export CSV
+    (also Database > Backups)
+[ ] If spam signups appear: turn on
+    "Confirm email" (A4)
+
+== COMMON PROBLEMS ==
+Redirect loop:
+  Check Site URL in A3 matches the
+  live URL exactly.
+Reset email not arriving:
+  Set up SMTP (A5). Check spam.
+CORS error on send:
+  Redeploy the function (A6).
+  Check the URL in config.js.
+404 on /u/slug:
+  Check _redirects is in the repo
+  root and was deployed.
+Send says verification failed:
+  Check the Turnstile hostnames
+  and TURNSTILE_SECRET (A7).
+Blank page, console error:
+  Check config.js values are filled
+  in (cat assets/js/config.js).

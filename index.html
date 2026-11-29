@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f3ff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ME2U"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet"><script src="/assets/js/theme.js"></script><link rel="stylesheet" href="/assets/css/style.css"><title>ME2U: get honest anonymous messages</title><meta name="description" content="Get your own link. Friends send you anonymous notes without an account, and only you can read them."></head>
+<body><main class="wrap landing">
+<div class="l-top"><a class="logo" href="/index.html"><i></i>ME2U</a><span class="sp"></span><button class="iconbtn" id="themeToggle" type="button" aria-label="Switch theme"></button><button class="btn alt sm" id="topLogin" type="button">Log in</button></div>
+<div class="cols">
+<div>
+<span class="pill">Anonymous messages</span>
+<h1>Get honest messages.<br>Keep them anonymous.</h1>
+<p class="muted lead">Share one link. Friends send you notes without their names. You read them in a calm, private inbox.</p>
+<div class="l-acts"><button class="chip" id="installBtn" type="button" hidden>Install ME2U app</button></div>
+</div>
+<div>
+<div class="card glass" id="authCard">
+<div class="banner info" id="refBanner" hidden>You were invited to ME2U. Create your account to join.</div>
+<div class="tabs" role="tablist" aria-label="Account">
+<button class="tab on" id="tab-up" data-mode="signup" role="tab" aria-selected="true" aria-controls="authForm" type="button">Sign up</button>
+<button class="tab" id="tab-in" data-mode="login" role="tab" aria-selected="false" aria-controls="authForm" type="button">Log in</button>
+</div>
+<form id="authForm" novalidate>
+<label class="field su"><span>Display name</span><input id="name" type="text" maxlength="40" placeholder="What should senders see?" autocomplete="nickname"></label>
+<label class="field"><span>Email</span><input id="email" type="email" required placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off"></label>
+<label class="field"><span>Password</span><span class="pw"><input id="password" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password"><button class="iconbtn" id="pwtoggle" type="button" aria-label="Show password"></button></span></label>
+<label class="chk su"><input type="checkbox" id="age"><span>I am 13 or older and accept the <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy Policy</a>.</span></label>
+<button class="btn" id="go" type="submit">Create my link</button>
+<p class="msg-line" id="msg" role="alert" aria-live="assertive"></p>
+<div class="center-row"><button type="button" class="linkbtn" id="forgot" hidden>Forgot password?</button></div>
+</form>
+<form id="forgotForm" hidden novalidate>
+<h2>Reset your password</h2>
+<p class="muted">Enter your account email and we&rsquo;ll send a reset link.</p>
+<label class="field"><span>Email</span><input id="femail" type="email" required placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off"></label>
+<button class="btn" id="sendReset" type="submit">Send reset link</button>
+<p class="msg-line" id="fmsg" role="alert" aria-live="assertive"></p>
+<div class="center-row"><button type="button" class="linkbtn" id="backLogin">Back to log in</button></div>
+</form>
+<form id="resetForm" hidden novalidate>
+<h2>Choose a new password</h2>
+<label class="field"><span>New password</span><input id="newpw" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password"></label>
+<button class="btn" id="savepw" type="submit">Save password</button>
+<p class="msg-line" id="rmsg" role="alert" aria-live="assertive"></p>
+</form>
+</div>
+<p class="note">Messages are anonymous to you inside ME2U. ME2U can&rsquo;t promise they&rsquo;re untraceable.</p>
+</div>
+</div>
+<div class="hero showcase" aria-hidden="true">
+<div class="slip s3">&ldquo;Your energy is contagious. Keep going.&rdquo;</div>
+<div class="slip s2">&ldquo;Loved your presentation!&rdquo;</div>
+<div class="card glass priv"><span class="priv-ic"><svg class="i lg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><div><b>Private by design</b><div class="tiny muted">Senders are never revealed.</div></div></div>
+</div>
+<div class="fine">
+<div class="card"><div class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg></div><h3>Share a link</h3><p class="muted tiny u-m0">One profile link, QR code and shareable card.</p></div>
+<div class="card"><div class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6z"/></svg></div><h3>Calm inbox</h3><p class="muted tiny u-m0">Search, filter and manage messages in bulk.</p></div>
+<div class="card"><div class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-5-4-11-8-11z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></svg></div><h3>Card Studio</h3><p class="muted tiny u-m0">Turn messages and profiles into designed pictures.</p></div>
+<div class="card"><div class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div><h3>Referral badges</h3><p class="muted tiny u-m0">Earn badges and compete monthly.</p></div>
+</div>
+<div class="center-row u-mt20"><span id="themeHost"></span></div>
+<p class="foot"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabaseClient.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/pwa.js"></script>
+<script src="/assets/js/auth.js"></script></body></html>

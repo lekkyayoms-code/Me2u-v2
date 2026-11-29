@@ -1,0 +1,25 @@
+# verify_jwt is deliberately false for every function (Stage 2 decision, see STAGE-2-COMPLETION-REPORT.md):
+#  * send-message is anonymous by design (public message form; protected by rate limits, not login).
+#  * push-subscription, upload-profile-picture, remove-profile-picture verify the user's access token IN CODE with
+#    auth.getUser(jwt) (a server round-trip to Supabase Auth, which also catches revoked sessions) and take the user id
+#    only from that result. The gateway check cannot be used with sb_publishable_ keys / asymmetric JWT signing keys.
+#  * push-dispatch and cleanup-attachments are cron-only and require the x-cron-secret header (constant-time compare);
+#    without CRON_SECRET configured they refuse every request.
+# Do not switch these on without testing with the project's real key type.
+[functions.send-message]
+verify_jwt = false
+
+[functions.upload-profile-picture]
+verify_jwt = false
+
+[functions.remove-profile-picture]
+verify_jwt = false
+
+[functions.cleanup-attachments]
+verify_jwt = false
+
+[functions.push-subscription]
+verify_jwt = false
+
+[functions.push-dispatch]
+verify_jwt = false

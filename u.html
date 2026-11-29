@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f3ff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ME2U"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet"><script src="/assets/js/theme.js"></script><link rel="stylesheet" href="/assets/css/style.css"><title>ME2U</title><meta name="robots" content="noindex"></head>
+<body><main class="wrap plain pubwrap">
+<div class="page-hd"><a class="logo" href="/index.html"><i></i>ME2U</a><span class="grow"></span><button class="btn alt sm" id="shareBtn" type="button" hidden>Share</button></div>
+
+<section id="loading" aria-busy="true" aria-label="Loading profile">
+<div class="card"><div class="who"><div class="sk c"></div><div class="grow"><div class="sk w60"></div><div class="sk w40"></div></div></div><div class="sk b"></div><div class="sk"></div></div>
+</section>
+
+<section id="problem" class="problem" role="alert" hidden>
+<div class="ico-bubble" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.5"/></svg></div>
+<h2 id="pTitle">Something went wrong</h2>
+<p class="muted" id="pText"></p>
+<div class="btns"><button class="btn" id="retry" type="button">Try again</button><a class="btn alt" href="/index.html">Go home</a></div>
+</section>
+
+<section id="off" class="problem" hidden>
+<div class="av xl" id="offAv" aria-hidden="true"></div>
+<h2>Not taking messages</h2>
+<p class="muted">This person is not accepting messages right now. Check back later.</p>
+<a class="btn alt sm" href="/index.html">Get your own ME2U link</a>
+</section>
+
+<section id="main" hidden>
+<form id="form" novalidate>
+<div class="card pub-card"><div id="av" aria-hidden="true"></div><h2 id="who"></h2><span class="prompt-bubble" id="prompt"></span></div>
+<div class="note anon-note"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span><b>This is anonymous.</b> They receive your message without your name, account or any identifying details.</span></div>
+<label class="field"><span class="sr">Your anonymous message</span>
+<textarea id="body" maxlength="500" placeholder="Write something kind, honest or curious" aria-describedby="count"></textarea></label>
+<div class="count" id="count" aria-live="off"><span id="n">0</span>/500</div>
+<div id="attachHost"></div>
+<div id="attachNotice" class="banner info" hidden></div>
+<div id="upWrap" hidden><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress"><i id="upBar"></i></div><p class="progress-t" id="upTxt"></p></div>
+<button class="btn" id="send" type="submit" disabled>Send message</button>
+<p class="msg-line err" id="err" role="alert" aria-live="assertive"></p>
+<p class="note" id="note"></p>
+</form>
+<div class="done" id="done" hidden>
+<div class="okc" aria-hidden="true"><svg class="i lg" viewBox="0 0 24 24" focusable="false"><path d="M5 12l5 5L20 7"/></svg></div>
+<h2 id="doneTitle">Message sent</h2>
+<p class="muted">Want your own link to receive messages?</p>
+<a class="btn" href="/index.html">Get my link</a>
+<button class="btn alt mt8" id="again" type="button">Send another</button>
+</div>
+</section>
+<p class="foot"><a href="/privacy.html">How privacy works</a> &middot; <a href="/terms.html">Terms</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/attach.js"></script>
+<script src="/assets/js/qr.js"></script>
+<script src="/assets/js/share.js"></script>
+<script src="/assets/js/pwa.js"></script>
+<script src="/assets/js/send.js"></script></body></html>

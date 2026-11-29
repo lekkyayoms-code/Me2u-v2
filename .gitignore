@@ -1,0 +1,42 @@
+# Secrets and local configuration - never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+vapid*.txt
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+supabase/functions/.env
+
+# Local copy of config.js after running configure.sh (see docs/GITHUB-SETUP-GUIDE.md); the committed file keeps placeholders
+# assets/js/config.local.js
+
+# Dependencies and tooling
+node_modules/
+package-lock.json
+__pycache__/
+*.pyc
+.venv/
+.wrangler/
+
+# Test output and build artefacts
+tests/last-*.txt
+tests/results/
+test-results/
+playwright-report/
+*.zip
+*.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+dist/
+
+# Local migration and audit backups
+.me2u-key-migration-backups/
+.me2u-check-integrations.sql
