@@ -695,3 +695,60 @@ textarea{border-radius:14px}
 .u-m0-flex1{margin:0;flex:1}
 .u-danger-ring{box-shadow:0 0 0 1.5px var(--danger) inset}
 .u-mt20{margin-top:20px}
+
+/* Profile Card Studio: prevent intrinsic canvas and chip rows from
+   expanding the full-screen sheet beyond narrow mobile viewports. */
+.pc-wrap,
+.pc-wrap > *,
+.pc-stage,
+.pc-actions {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+.pc-stage {
+  overflow: hidden;
+}
+
+.pc-cv {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 55dvh;
+  object-fit: contain;
+}
+
+.pc-wrap .chips {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pc-wrap .chips > .chip {
+  flex: 0 0 auto;
+}
+
+.pc-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.pc-actions > .btn {
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+}
+
+@media (min-width: 760px) {
+  .pc-wrap {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
