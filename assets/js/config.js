@@ -38,7 +38,7 @@ window.CONFIG = {
     notifications: {
       enabled: false,
       subscribeUrl: "YOUR_SUPABASE_URL/functions/v1/push-subscription",
-      vapidPublicKey: ""            /* output of: node scripts/generate-vapid.mjs  (public half only) */
+      vapidPublicKey: "YOUR_VAPID_PUBLIC_KEY"            /* output of: node scripts/generate-vapid.mjs  (public half only) */
     },
     /* Referral programme, badges, rewards, leaderboard. Needs sql/6_push_referrals.sql. */
     referrals: { enabled: false }
