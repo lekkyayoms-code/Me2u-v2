@@ -6,7 +6,7 @@
  * Static code files are network-first (so a new deploy is never mixed with old files); icons are cache-first.
  * PUSH: shows a notification for every push (never message text), opens the right dashboard view on click.
  * Bump VERSION on every release: old caches are deleted on activate. */
-var VERSION = "me2u-v3.1.3";
+var VERSION = "me2u-v3.1.4";
 var STATIC_CACHE = VERSION + "-static";
 var PRECACHE = [
   "/offline.html", "/favicon.svg", "/manifest.webmanifest",

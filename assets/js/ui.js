@@ -218,7 +218,7 @@
     node.appendChild(fallback);
     if (url) {
       var img = new Image();
-      img.alt = ""; img.decoding = "async"; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+      img.alt = ""; img.decoding = "async"; img.loading = "eager"; img.referrerPolicy = "no-referrer";
       img.onload = function () { node.textContent = ""; node.appendChild(img); };
       img.onerror = function () { /* keep the default initial avatar when the picture is missing */ };
       img.src = url;

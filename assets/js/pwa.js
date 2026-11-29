@@ -5,7 +5,7 @@
  * - The status sheet only reports real browser state (connection, display mode, service worker, install prompt).
  */
 (function () {
-  var APP_VERSION = "3.1.3";
+  var APP_VERSION = "3.1.4";
   var deferred = null, listeners = [], reg = null, sw = "checking";
   var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   function emit() { listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
